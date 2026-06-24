@@ -1,0 +1,82 @@
+{% load static %}
+{% include 'header.html' %}
+
+<section class="course-detail-hero">
+    <div class="course-detail-wrap">
+        <div class="course-detail-copy">
+            <span class="detail-pill">{{ course.course_tag }}</span>
+            <h1>{{ course.course_name }}</h1>
+            <p>{{ course.course_level }} level course designed to build practical skills with guided lessons, exercises, and learning support.</p>
+            <div class="detail-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'enroll_catalog_course' course.id %}" class="primary-action">
+                        <i class="fa-solid fa-graduation-cap"></i> Enroll Now
+                    </a>
+                {% else %}
+                    <a href="{% url 'signup' %}?next={% url 'enroll_catalog_course' course.id %}" class="primary-action">
+                        <i class="fa-solid fa-user-plus"></i> Start Learning
+                    </a>
+                {% endif %}
+                <a href="{% url 'courses' %}" class="secondary-action">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Courses
+                </a>
+            </div>
+        </div>
+        <div class="course-detail-media">
+            {% if course.course_img %}
+                <img src="{{ course.course_img.url }}" alt="{{ course.course_name }}">
+            {% else %}
+                <img src="{% static 'images/laptop.jpg' %}" alt="{{ course.course_name }}">
+            {% endif %}
+            <div class="price-badge">{{ course.course_price }}</div>
+        </div>
+    </div>
+</section>
+
+<section class="detail-section">
+    <div class="detail-grid-wrap">
+        <div class="detail-panel">
+            <h2>What You Will Learn</h2>
+            <div class="learning-list">
+                <div><i class="fa-solid fa-circle-check"></i><span>Core concepts explained with beginner-friendly examples.</span></div>
+                <div><i class="fa-solid fa-circle-check"></i><span>Hands-on practice to strengthen your confidence.</span></div>
+                <div><i class="fa-solid fa-circle-check"></i><span>Dashboard access for videos, quizzes, and progress tracking.</span></div>
+                <div><i class="fa-solid fa-circle-check"></i><span>Guidance for building portfolio-ready learning outcomes.</span></div>
+            </div>
+        </div>
+        <div class="detail-panel course-summary-panel">
+            <h2>Course Summary</h2>
+            <ul>
+                <li><span>Level</span><strong>{{ course.course_level }}</strong></li>
+                <li><span>Category</span><strong>{{ course.course_tag }}</strong></li>
+                <li><span>Fee</span><strong>{{ course.course_price }}</strong></li>
+                <li><span>Access</span><strong>Dashboard based</strong></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+{% if related_courses %}
+<section class="related-courses">
+    <div class="title">
+        <h2>Related <span>Courses</span></h2>
+        <p>Explore more paths that can match your learning goals</p>
+    </div>
+    <div class="related-grid">
+        {% for item in related_courses %}
+            <a href="{% url 'public_course_detail' item.id %}" class="related-card">
+                {% if item.course_img %}
+                    <img src="{{ item.course_img.url }}" alt="{{ item.course_name }}">
+                {% else %}
+                    <img src="{% static 'images/laptop.jpg' %}" alt="{{ item.course_name }}">
+                {% endif %}
+                <span>{{ item.course_tag }}</span>
+                <h3>{{ item.course_name }}</h3>
+                <p>{{ item.course_level }}</p>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% include "footer.html" %}

@@ -1,0 +1,169 @@
+{% include 'dashboard/header.html' %}
+
+<style>
+    .fees-page {
+        min-height: calc(100vh - 120px);
+        padding: 2rem 1.25rem 3rem;
+        background:
+            radial-gradient(circle at 15% 15%, rgba(18, 110, 130, 0.14) 0, transparent 45%),
+            radial-gradient(circle at 85% 20%, rgba(255, 166, 0, 0.16) 0, transparent 40%),
+            linear-gradient(165deg, #f8fbff 0%, #f4f8f5 100%);
+    }
+
+    .fees-shell {
+        max-width: 860px;
+        margin: 0 auto;
+        border-radius: 24px;
+        background: #ffffff;
+        overflow: hidden;
+        box-shadow: 0 18px 42px rgba(25, 41, 62, 0.12);
+        border: 1px solid rgba(18, 110, 130, 0.15);
+    }
+
+    .fees-hero {
+        padding: 2rem;
+        color: #fff;
+        background: linear-gradient(120deg, #074b5a 0%, #138496 55%, #2fa38f 100%);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .fees-hero h2 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1.6rem;
+    }
+
+    .fees-hero p {
+        margin: 0.4rem 0 0;
+        opacity: 0.9;
+    }
+
+    .fees-icon {
+        height: 76px;
+        width: 76px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        font-size: 1.8rem;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .fees-body {
+        padding: 2rem;
+    }
+
+    .fees-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 1.25rem;
+    }
+
+    .fees-panel {
+        border-radius: 18px;
+        padding: 1.35rem;
+        border: 1px solid #dce8ee;
+        background: #fcfeff;
+    }
+
+    .fees-label {
+        color: #5a7180;
+        font-size: 0.9rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .fees-amount {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #073746;
+        line-height: 1.1;
+    }
+
+    .fees-note {
+        margin-top: 0.85rem;
+        font-size: 0.86rem;
+        color: #6e7f89;
+    }
+
+    .pay-btn button {
+        width: 100%;
+        border: 0;
+        border-radius: 14px;
+        padding: 0.85rem 1rem;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(120deg, #0b667a 0%, #0d8c76 100%);
+        transition: transform 0.15s ease, box-shadow 0.2s ease;
+        box-shadow: 0 10px 18px rgba(10, 110, 122, 0.26);
+    }
+
+    .pay-btn button:hover {
+        transform: translateY(-1px);
+    }
+
+    .fees-points {
+        margin: 0;
+        padding-left: 1.1rem;
+        color: #39515f;
+        font-size: 0.92rem;
+    }
+
+    .fees-points li + li {
+        margin-top: 0.55rem;
+    }
+
+    @media (max-width: 768px) {
+        .fees-page {
+            padding: 1.35rem 0.8rem 2.4rem;
+        }
+
+        .fees-hero, .fees-body {
+            padding: 1.25rem;
+        }
+
+        .fees-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="fees-page padding">
+    <div class="fees-shell">
+        <div class="fees-hero">
+            <div>
+                <h2>{{ enrollment.course.c_title }}</h2>
+                <p>Finalize payment to unlock full course learning content.</p>
+            </div>
+            <div class="fees-icon">
+                <i class="{{ enrollment.course.c_icon }}"></i>
+            </div>
+        </div>
+
+        <div class="fees-body">
+            <div class="fees-grid">
+                <div class="fees-panel">
+                    <p class="fees-label">Total Course Fee</p>
+                    <p class="fees-amount">{{ enrollment.course.c_fees }}</p>
+                    <p class="fees-note">Demo payment flow for project functionality testing.</p>
+                </div>
+
+                <div class="fees-panel">
+                    <form method="POST" class="pay-btn mb-3">
+                        {% csrf_token %}
+                        <button type="submit">Pay Fees & Unlock Course</button>
+                    </form>
+                    <ul class="fees-points">
+                        <li>Instant access after successful payment.</li>
+                        <li>Course appears in your enrolled dashboard list.</li>
+                        <li>Learning progress tracking starts automatically.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

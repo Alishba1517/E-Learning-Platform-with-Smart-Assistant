@@ -1,0 +1,138 @@
+{% load static %}
+<!-- add Header File -->
+ {% include 'header.html' %}
+
+      <!-- ==========Hero Section========= -->
+    <section>
+
+        <div class="hero-section">
+            <h2 class="h2">About Learnify</h2>
+            <p class="p">Empowering learners worldwide to achieve their dreams through quality <br> education</p>
+        </div>
+
+    </section>
+
+    <!-- =========Our Vision and Mission======== -->
+    <section>
+        <div id="mission">
+            
+            <div class="f-card">
+                {% for v in vission_mission  %}
+                <div class="f-box">
+
+                    <div class="icon vissions">
+                        <span><i class="{{v.vission_icon}}"></i></span>
+                    </div>
+                    
+                    <div class="des">
+                        <h2>{{v.vission_title}}</h2>
+                       <p>{{v.vission_desc|safe}}</p>
+                        
+                    </div>
+
+                </div>
+                {% endfor %}
+
+                      
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =======About Features======= -->
+<section class="about-features">
+
+        <div class="features">
+                    {% for a in active_module %}
+                    <div class="f-box">
+                        <h1>{{a.active_title}}</h1>
+                        <p>{{a.active_desc}}</p>
+                    </div>
+                    {% endfor %}
+                 </div>
+
+       
+</section>
+
+
+ <!-- =========Our Core Values======== -->
+<section>
+        <div class="p-feature c-choose core-values">
+            <div class="title">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide everything we do</p>
+            </div>
+
+            <div class="card">
+                {% for c in core_value %}
+                <div class="card-box">
+                    <span><i class="{{c.core_icon}}"></i></span>
+                    <div class="des">
+                        <h2>{{c.core_title}}</h2>
+                        <p>{{c.core_desc}}</p>
+                    </div>
+
+                </div>
+                {% endfor %}
+                
+            </div>
+        </div>
+</section>
+
+
+<!-- ========Instructor Page====== -->
+ <section class="team p-feature p-course">
+    <div class="title">
+                <h2>Meet Our <span>Leadership Team</span></h2>
+                <p>Passionate professionals dedicated to transforming education</p>
+    </div>
+
+<div class="container">
+    {% for i in leadership_team %}
+    <div class="card">
+         <div class="image-container">
+             {% if i.leader_img %}
+                 <img src="{{i.leader_img.url}}" alt="{{i.leader_name}}">
+             {% else %}
+                 <img src="{% static 'images/boy1.jpg' %}" alt="{{i.leader_name}}">
+             {% endif %}
+        </div>
+            <div class="content">
+                 <h3>{{i.leader_name}}</h3>
+                  <p class="designation">{{i.leader_status}}</p>
+                  <p class="description">{{i.leader_desc}}</p>
+            <a href="{% url 'instructor_profile' i.id %}" class="profile-visit-btn">
+                Visit Profile <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            </div>
+    </div>
+   {% endfor %}
+    
+    </div>
+
+</section>
+
+   <!-- =======Join Our Growing Community======= -->
+   <section class="steps y-journey p-feature f-start">
+
+        <div class="magic">
+        <span><i class="fa-solid fa-user-group"></i></span>
+       </div> 
+
+        <div class="title">
+                <h2>Join Our Growing Community</h2>
+                <p style="color:#bdc3c7 !important;">Be part of a global learning community and achieve your goals</p>
+        </div>
+
+         <div class="login-box">
+
+                <a href="{% url 'signup' %}" class="login class-1">Get Started Now</a>
+    
+
+        </div>
+    
+        
+       
+</section>
+<!-- =======Footer Is Here======= -->
+ {% include "footer.html" %}

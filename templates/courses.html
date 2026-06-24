@@ -1,0 +1,253 @@
+{% load static %}
+<!-- add Header File -->
+ {% include 'header.html' %}
+ <style>
+    html{
+    scroll-behavior:smooth;
+}
+
+/* Pagination */
+.pagination-wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    margin:50px auto 20px;
+    flex-wrap:wrap;
+}
+
+.pagination-wrapper .page-btn{
+    min-width:55px;
+    height:50px;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:600;
+    color:#0d1b3e;
+    background:#fff;
+    border:1px solid #d9d9d9;
+    transition:.3s ease;
+}
+
+.pagination-wrapper .page-btn:hover{
+    color:#fff;
+    border-color:transparent;
+    background:linear-gradient(
+        135deg,
+        #0ea5ff 0%,
+        #4f46e5 55%,
+        #7c3aed 100%
+    );
+}
+
+.pagination-wrapper .active{
+    color:#fff;
+    border:none;
+    background:linear-gradient(
+        135deg,
+        #0ea5ff 0%,
+        #4f46e5 55%,
+        #7c3aed 100%
+    );
+    box-shadow:0 8px 20px rgba(79,70,229,.25);
+}
+ </style>
+
+
+    <!-- ==========Hero Section========= -->
+    <section>
+
+        <div class="hero-section">
+            <h2 class="h2">Explore Our Courses</h2>
+            <p class="p">Discover the perfect course to advance your skills and achieve your goals</p>
+        </div>
+
+    </section>
+
+    <!-- ======Courses===== -->
+    {% comment %} <section class="courses p-feature p-course course-catalog-section">
+            
+        <div class="searchForm">
+
+            <form method="get">
+
+            <input type="text" placeholder="Search courses..." value="{{ request.GET.course_name }}" name="course_name">
+            <input type="submit" value="Search" class="bg-1">
+
+             </form>
+
+        </div>
+
+        <div class="card">
+
+            {% for c in courses %}
+                <div class="card-box c-box">
+                    <div class="img">
+                        <p>{{c.course_tag}}</p>
+                        <span class="course-price-badge">{{c.course_price}}</span>
+                        {% if c.course_img %}
+                            <img src="{{c.course_img.url}}" alt="{{c.course_name}}">
+                        {% else %}
+                            <img src="{% static 'images/laptop.jpg' %}" alt="{{c.course_name}}">
+                        {% endif %}
+                        
+                    </div>
+
+                    <div class="des">
+                        <h2>{{c.course_name}}</h2>
+                        <p><i class="fa-solid fa-layer-group"></i> {{c.course_level}}</p>
+                    </div>
+                    
+                    <div class="enroll">
+                        <a href="{% url 'public_course_detail' c.id %}" class="details-btn">Details</a>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'enroll_catalog_course' c.id %}" class="enroll-btn">Enroll Now</a>
+                        {% else %}
+                            <a href="{% url 'signup' %}?next={% url 'enroll_catalog_course' c.id %}" class="enroll-btn">Enroll Now</a>
+                        {% endif %}
+                    </div>
+
+                </div>
+                {% empty %}
+                 <div class="course-empty-state">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>No courses found</h3>
+                    <p>Try searching with another course name.</p>
+                 </div>
+                {% endfor %}
+                
+    
+            </div>
+
+    </section> {% endcomment %}
+    <!-- ======Courses===== -->
+<section class="courses p-feature p-course course-catalog-section">
+
+    <div class="searchForm">
+
+        <form method="get">
+
+            <input type="text"
+                   placeholder="Search courses..."
+                   value="{{ request.GET.course_name }}"
+                   name="course_name">
+
+            <input type="submit"
+                   value="Search"
+                   class="bg-1">
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        {% for c in courses %}
+
+        <div class="card-box c-box">
+
+            <div class="img">
+
+                <p>{{ c.course_tag }}</p>
+
+                <span class="course-price-badge">
+                    {{ c.course_price }}
+                </span>
+
+                {% if c.course_img %}
+                    <img src="{{ c.course_img.url }}" alt="{{ c.course_name }}">
+                {% else %}
+                    <img src="{% static 'images/laptop.jpg' %}" alt="{{ c.course_name }}">
+                {% endif %}
+
+            </div>
+
+            <div class="des">
+                <h2>{{ c.course_name }}</h2>
+                <p>
+                    <i class="fa-solid fa-layer-group"></i>
+                    {{ c.course_level }}
+                </p>
+            </div>
+
+            <div class="enroll">
+
+                <a href="{% url 'public_course_detail' c.id %}"
+                   class="details-btn">
+                    Details
+                </a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'enroll_catalog_course' c.id %}"
+                       class="enroll-btn">
+                        Enroll Now
+                    </a>
+                {% else %}
+                    <a href="{% url 'signup' %}?next={% url 'enroll_catalog_course' c.id %}"
+                       class="enroll-btn">
+                        Enroll Now
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="course-empty-state">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h3>No courses found</h3>
+            <p>Try searching with another course name.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Pagination -->
+
+    {% if courses.has_other_pages %}
+    <div class="pagination-wrapper" id="pagination">
+
+        {% if courses.has_previous %}
+        <a class="page-btn"
+           href="?page={{ courses.previous_page_number }}{% if request.GET.course_name %}&course_name={{ request.GET.course_name }}{% endif %}#pagination">
+            Previous
+        </a>
+        {% endif %}
+
+        {% for num in courses.paginator.page_range %}
+
+            {% if courses.number == num %}
+                <span class="page-btn active">
+                    {{ num }}
+                </span>
+            {% else %}
+                <a class="page-btn"
+                   href="?page={{ num }}{% if request.GET.course_name %}&course_name={{ request.GET.course_name }}{% endif %}#pagination">
+                    {{ num }}
+                </a>
+            {% endif %}
+
+        {% endfor %}
+
+        {% if courses.has_next %}
+        <a class="page-btn"
+           href="?page={{ courses.next_page_number }}{% if request.GET.course_name %}&course_name={{ request.GET.course_name }}{% endif %}#pagination">
+            Next
+        </a>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+</section>
+
+<!-- =======Footer Is Here======= -->
+ {% include "footer.html" %}

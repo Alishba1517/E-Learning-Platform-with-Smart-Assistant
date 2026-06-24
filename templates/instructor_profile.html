@@ -1,0 +1,100 @@
+{% load static %}
+{% include 'header.html' %}
+
+<section class="instructor-profile">
+    <div class="instructor-shell">
+        <div class="instructor-photo">
+            {% if instructor.leader_img %}
+                <img src="{{ instructor.leader_img.url }}" alt="{{ instructor.leader_name }}">
+            {% else %}
+                <img src="{% static 'images/boy1.jpg' %}" alt="{{ instructor.leader_name }}">
+            {% endif %}
+        </div>
+        <div class="instructor-info">
+            <span class="detail-pill">Instructor Profile</span>
+            <h1>{{ instructor.leader_name }}</h1>
+            <h3>{{ instructor.leader_status }}</h3>
+            <p>{{ instructor.leader_desc }}</p>
+
+            <div class="instructor-stats">
+                <div>
+                    <strong>4.9</strong>
+                    <span>Rating</span>
+                </div>
+                <div>
+                    <strong>2k+</strong>
+                    <span>Students</span>
+                </div>
+                <div>
+                    <strong>8+</strong>
+                    <span>Courses</span>
+                </div>
+            </div>
+
+            <div class="instructor-actions">
+                <a href="{% url 'courses' %}"><i class="fa-solid fa-book-open"></i> Explore Courses</a>
+                <a href="{% url 'about' %}"><i class="fa-solid fa-arrow-left"></i> Back to About</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="detail-section">
+    <div class="detail-grid-wrap">
+        <div class="detail-panel">
+            <h2>Teaching Style</h2>
+            <div class="learning-list">
+                <div><i class="fa-solid fa-chalkboard-user"></i><span>Clear lesson structure with practical examples.</span></div>
+                <div><i class="fa-solid fa-lightbulb"></i><span>Project-based guidance for real skill building.</span></div>
+                <div><i class="fa-solid fa-comments"></i><span>Supportive communication for learner confidence.</span></div>
+            </div>
+        </div>
+        <div class="detail-panel">
+            <h2>Connect</h2>
+            <p class="profile-note">Visit this instructor's social links or explore the course catalog to begin learning with Learnify's expert team.</p>
+            <div class="instructor-social-panel">
+                {% if instructor.linkdin_link %}
+                    <a href="{{ instructor.linkdin_link }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                {% endif %}
+                {% if instructor.twitter_link %}
+                    <a href="{{ instructor.twitter_link }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitter"></i> Twitter</a>
+                {% endif %}
+                {% if instructor.email_link %}
+                    <a href="{% if 'mailto:' in instructor.email_link %}{{ instructor.email_link }}{% else %}mailto:{{ instructor.email_link }}{% endif %}"><i class="fa-solid fa-envelope"></i> Email</a>
+                {% endif %}
+                {% if not instructor.linkdin_link and not instructor.twitter_link and not instructor.email_link %}
+                    <span class="social-empty-note">Social links will be added soon.</span>
+                {% endif %}
+            </div>
+            <div class="detail-actions compact-actions">
+                <a href="{% url 'courses' %}" class="primary-action"><i class="fa-solid fa-book-open"></i> Explore Courses</a>
+                <a href="{% url 'about' %}" class="secondary-action"><i class="fa-solid fa-arrow-left"></i> Back to About</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if other_instructors %}
+<section class="related-courses">
+    <div class="title">
+        <h2>More <span>Instructors</span></h2>
+        <p>Meet other mentors from the Learnify team</p>
+    </div>
+    <div class="related-grid instructor-related-grid">
+        {% for item in other_instructors %}
+            <a href="{% url 'instructor_profile' item.id %}" class="related-card">
+                {% if item.leader_img %}
+                    <img src="{{ item.leader_img.url }}" alt="{{ item.leader_name }}">
+                {% else %}
+                    <img src="{% static 'images/boy1.jpg' %}" alt="{{ item.leader_name }}">
+                {% endif %}
+                <span>{{ item.leader_status }}</span>
+                <h3>{{ item.leader_name }}</h3>
+                <p>View profile</p>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% include "footer.html" %}

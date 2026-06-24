@@ -1,0 +1,42 @@
+{% include "dashboard/header.html" %}
+
+<section class="padding dashboard-page">
+    <div class="container-fluid p-4">
+        <div class="mb-4">
+            <h4 class="fw-bold mb-1">News & Events</h4>
+            <p class="text-muted small">Latest announcements, events, and course updates from Learnify.</p>
+        </div>
+
+        <div class="row g-4">
+            {% for item in items %}
+                <div class="col-md-6 col-xl-4">
+                    <div class="dashboard-card h-100 notice-page-card">
+                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                            <span class="badge bg-primary">{{ item.get_tag_display }}</span>
+                            <small class="text-muted">{{ item.event_date|date:"M d, Y" }}</small>
+                        </div>
+                        <h5>{{ item.title }}</h5>
+                        <p class="text-muted">{{ item.description|linebreaksbr }}</p>
+                        {% if item.button_link %}
+                            <a href="{{ item.button_link }}" target="_blank" class="btn btn-sm btn-outline-primary mt-auto">
+                                {{ item.get_button_text_display }}
+                                <i class="fas fa-arrow-up-right-from-square ms-1"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="dashboard-card text-center">
+                        <i class="fas fa-newspaper fa-2x text-muted mb-3"></i>
+                        <h5>No news or events yet</h5>
+                        <p class="text-muted mb-0">Updates added by admin will appear here.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

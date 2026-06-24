@@ -1,0 +1,83 @@
+{% include "dashboard/header.html" %}
+<!-- ==========Dashboard Page======== -->
+<section class="padding dashboard-page">
+<div class="container-fluid p-4">
+    <div class="row g-4">
+        <div class="col-12 col-lg-8">
+                        <div class="dashboard-card">
+                            <div class="card-title-box">
+                                <h5>My Course</h5>
+                                <a href="{% url 'mycourse' %}" class="enroll-link">Enroll Now (Select Course)</a>
+                            </div>
+                            
+                            <div class="simple-course-list">
+                                {% if enrollments %}
+                                {% for e in enrollments %}
+                                <a href="{% url 'video' e.course.id %}" class="course-link">
+                                    <i class="{{e.course.c_icon}}"></i>
+                                    {{e.course.c_title}}
+                                </a>
+                                {% endfor %}
+                                {% else %}
+                                    <p> No paid course yet </p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-4">
+                        <div class="dashboard-card mb-4">
+                            <h5>My Activities</h5>
+                            <div class="activity-row">
+                                <div class="act-box"><i class="fas fa-list"></i><a href="{% url 'exercise' %}">Exercises</a></div>
+                                <div class="act-box"><i class="fas fa-question-circle"></i><a href="{% url 'quiz' %}">Quizzes</a></div>
+                                <div class="act-box"><i class="fas fa-comments"></i><a href="{% url 'discussion' %}">Discussions</a></div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card notice-theme">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="mb-0">Notice Board</h5>
+                            </div>
+                            <a href="{% url 'news_events' %}" class="notice-link text-decoration-none">
+                                <i class="fas fa-newspaper"></i>
+                                <span>News & Events</span>
+                                <small class="ms-auto">{{ latest_news|length }}</small>
+                            </a>
+                            {% for item in latest_news %}
+                                <a href="{% url 'news_events' %}" class="notice-link notice-mini text-decoration-none">
+                                    <i class="fas fa-angle-right"></i>
+                                    <span>{{ item.title|truncatechars:38 }}</span>
+                                </a>
+                            {% empty %}
+                                <div class="notice-link notice-mini">
+                                    <i class="fas fa-angle-right"></i>
+                                    <span>No news added yet</span>
+                                </div>
+                            {% endfor %}
+
+                            <a href="{% url 'important_links' %}" class="notice-link text-decoration-none mt-2">
+                                <i class="fas fa-link"></i>
+                                <span>Important Links</span>
+                                <small class="ms-auto">{{ important_links|length }}</small>
+                            </a>
+                            {% for link in important_links %}
+                                <a href="{{ link.url }}" target="_blank" class="notice-link notice-mini text-decoration-none">
+                                    <i class="{{ link.icon }}"></i>
+                                    <span>{{ link.title|truncatechars:38 }}</span>
+                                </a>
+                            {% empty %}
+                                <div class="notice-link notice-mini">
+                                    <i class="fas fa-angle-right"></i>
+                                    <span>No links added yet</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+    </div>
+        
+</div>
+</section>
+
+</body>
+</html>

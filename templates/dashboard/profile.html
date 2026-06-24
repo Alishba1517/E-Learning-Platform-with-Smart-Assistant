@@ -1,0 +1,446 @@
+{% include "dashboard/header.html" %}
+
+<section class="padding profile-page-wrap">
+    <div class="container-fluid p-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="profile-hero-card mb-4">
+            <div class="hero-left">
+                <div class="avatar-badge hero-avatar-box">
+                    {% if profile_obj.profile_image %}
+                        <img src="{{ profile_obj.profile_image.url }}" alt="{{ full_name }}">
+                    {% else %}
+                        <span>{{ initials }}</span>
+                    {% endif %}
+                </div>
+                <div>
+                    <span class="hero-chip">Student Profile</span>
+                    <h3 class="fw-bold mb-1">{{ full_name }}</h3>
+                    <p class="text-muted mb-0">
+                        {{ request.user.email}} 
+                    </p>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat-box">
+                    <strong>{{ paid_courses }}</strong>
+                    <span>Paid Courses</span>
+                </div>
+                <div class="hero-stat-box">
+                    <strong>{{ watched_videos }}</strong>
+                    <span>Videos Watched</span>
+                </div>
+                <div class="hero-stat-box">
+                    <strong>{{ completed_quizzes }}</strong>
+                    <span>Quizzes Done</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-xl-4">
+                <div class="profile-side-card">
+                    <div class="profile-side-top">
+                        <label for="profile_image" class="profile-upload-label">
+                            <div class="profile-avatar-large">
+                                {% if profile_obj.profile_image %}
+                                    <img src="{{ profile_obj.profile_image.url }}" alt="{{ full_name }}">
+                                {% else %}
+                                    <span>{{ initials }}</span>
+                                {% endif %}
+                            </div>
+                            <span class="upload-badge"><i class="fas fa-camera"></i></span>
+                        </label>
+                        <h5 class="fw-bold mb-1">{{ full_name }}</h5>
+                        <p class="text-muted small mb-0">{{ profile_obj.qualification|default:"Qualification not added yet" }}</p>
+                    </div>
+
+                    <div class="quick-info-list">
+                        <div class="quick-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <span>Email</span>
+                                <strong>{{ request.user.email|default:"Not added" }}</strong>
+                            </div>
+                        </div>
+                        <div class="quick-info-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <span>Education</span>
+                                <strong>{{ profile_obj.qualification|default:"Not added" }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-8">
+                <div class="profile-form-card">
+                    <div class="form-card-head">
+                        <div>
+                            <h5 class="fw-bold mb-1">Personal Information</h5>
+                            <p class="text-muted small mb-0">Apni profile details update karein. Sab fields dynamically save hongi.</p>
+                        </div>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data" class="row g-3" id="profile-form">
+                        {% csrf_token %}
+                        <input type="file" id="profile_image" name="profile_image" accept="image/*" class="d-none">
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="first_name" name="first_name" value="{{ request.user.first_name }}">
+                                <label for="first_name">First Name</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="last_name" name="last_name" value="{{ request.user.last_name }}">
+                                <label for="last_name">Last Name</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" name="email" value="{{ request.user.email }}">
+                                <label for="email">Email Address</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="phone" name="phone" value="{{ profile_obj.phone }}">
+                                <label for="phone">Phone Number</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="qualification" name="qualification" value="{{ profile_obj.qualification }}">
+                                <label for="qualification">Qualification</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="date" class="form-control" id="date_of_birth" name="date_of_birth" value="{{ profile_obj.date_of_birth|date:'Y-m-d' }}">
+                                <label for="date_of_birth">Date of Birth</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="cnic" name="cnic" value="{{ profile_obj.cnic }}">
+                                <label for="cnic">CNIC / B-Form</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="country" name="country" value="{{ profile_obj.country }}">
+                                <label for="country">Country</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="province" name="province" value="{{ profile_obj.province }}">
+                                <label for="province">Province</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="district" name="district" value="{{ profile_obj.district }}">
+                                <label for="district">District</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <textarea class="form-control profile-textarea" id="address" name="address">{{ profile_obj.address }}</textarea>
+                                <label for="address">Full Address</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <textarea class="form-control profile-textarea" id="bio" name="bio">{{ profile_obj.bio }}</textarea>
+                                <label for="bio">Short Bio</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex justify-content-end">
+                            <button type="submit" class="save-profile-btn">Save Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .profile-page-wrap {
+        background:
+            radial-gradient(circle at top left, rgba(59, 52, 134, 0.08), transparent 28%),
+            radial-gradient(circle at top right, rgba(13, 110, 253, 0.08), transparent 24%),
+            #f6f8fc;
+        min-height: calc(100vh - 90px);
+    }
+
+    .profile-hero-card,
+    .profile-side-card,
+    .profile-form-card {
+        background: #fff;
+        border: 1px solid #e8edf5;
+        box-shadow: 0 16px 40px rgba(18, 38, 63, 0.06);
+    }
+
+    .profile-hero-card {
+        border-radius: 26px;
+        padding: 26px;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: center;
+    }
+
+    .hero-left {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .avatar-badge,
+    .profile-avatar-large {
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        font-weight: 800;
+        background: linear-gradient(135deg, #3b3486, #0d6efd);
+        overflow: hidden;
+    }
+
+    .avatar-badge {
+        width: 78px;
+        height: 78px;
+        font-size: 1.4rem;
+    }
+
+    .profile-avatar-large {
+        width: 92px;
+        height: 92px;
+        font-size: 1.7rem;
+        margin: 0 auto 14px;
+    }
+
+    .hero-avatar-box img,
+    .profile-avatar-large img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .profile-upload-label {
+        display: inline-block;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .upload-badge {
+        position: absolute;
+        right: 0;
+        bottom: 10px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        color: #3b3486;
+        border: 1px solid #dbe3f0;
+        box-shadow: 0 8px 18px rgba(18, 38, 63, 0.12);
+    }
+
+    .hero-chip {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(59, 52, 134, 0.1);
+        color: #3b3486;
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero-stat-box {
+        min-width: 110px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: #f8faff;
+        border: 1px solid #e9eef8;
+        text-align: center;
+    }
+
+    .hero-stat-box strong {
+        display: block;
+        font-size: 1.3rem;
+        color: #172033;
+    }
+
+    .hero-stat-box span {
+        color: #667085;
+        font-size: 0.82rem;
+    }
+
+    .profile-side-card,
+    .profile-form-card {
+        border-radius: 24px;
+        padding: 24px;
+        height: 100%;
+    }
+
+    .profile-side-top {
+        text-align: center;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #edf1f7;
+        margin-bottom: 18px;
+    }
+
+    .quick-info-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .quick-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: #fbfcff;
+        border: 1px solid #eef2f8;
+    }
+
+    .quick-info-item i {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(59, 52, 134, 0.1);
+        color: #3b3486;
+        flex-shrink: 0;
+    }
+
+    .quick-info-item span {
+        display: block;
+        color: #667085;
+        font-size: 0.78rem;
+        margin-bottom: 2px;
+    }
+
+    .quick-info-item strong {
+        color: #172033;
+        font-size: 0.92rem;
+        word-break: break-word;
+    }
+
+    .form-card-head {
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #edf1f7;
+    }
+
+    .profile-form-card .form-control {
+        border-radius: 14px;
+        border-color: #dde5f0;
+        box-shadow: none;
+    }
+
+    .profile-form-card .form-control:focus {
+        border-color: #7b8cff;
+        box-shadow: 0 0 0 4px rgba(123, 140, 255, 0.12);
+    }
+
+    .profile-textarea {
+        min-height: 110px !important;
+    }
+
+    .save-profile-btn {
+        border: none;
+        border-radius: 14px;
+        padding: 12px 22px;
+        color: #fff;
+        font-weight: 700;
+        background: linear-gradient(135deg, #3b3486, #0d6efd);
+        box-shadow: 0 12px 24px rgba(59, 52, 134, 0.18);
+    }
+
+    @media (max-width: 992px) {
+        .profile-hero-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .profile-hero-card,
+        .profile-side-card,
+        .profile-form-card {
+            border-radius: 18px;
+            padding: 18px;
+        }
+
+        .hero-left {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero-stats {
+            width: 100%;
+        }
+
+        .hero-stat-box {
+            flex: 1 1 calc(50% - 12px);
+            min-width: 0;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        const imageInput = document.getElementById('profile_image');
+        const profileForm = document.getElementById('profile-form');
+
+        if (imageInput && profileForm) {
+            imageInput.addEventListener('change', function () {
+                if (this.files && this.files.length > 0) {
+                    profileForm.submit();
+                }
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>

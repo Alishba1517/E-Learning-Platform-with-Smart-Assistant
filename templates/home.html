@@ -1,0 +1,241 @@
+{% load static %}
+<!-- add Header File -->
+{% include "header.html" %}
+     <!-- =====Hero Section======= -->
+<section>
+        <div class="hero">
+            <div class="col-1">
+                {% for hero in home_hero %}
+                <h2>{{ hero.hero_title|safe }}</h2>
+                <p>{{hero.hero_des|safe }}</p>
+                {% endfor %}
+                
+                <div class="login-box">
+
+                <a href="{% url 'signup' %}" class="login class-1">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="{% url 'courses' %}" class="signup class-2"> <i class="fa fa-play"></i> Explore Courses</a>
+
+                 </div>
+
+                 <div class="features">
+                    {% for f in home_features  %}
+                    <div class="f-box">
+                        <h1>{{f.about_feature}}</h1>
+                        <h4>{{f.offer_feature}}</h4>
+                    </div>
+                    {% endfor %}
+                 </div>
+                 
+
+            </div>
+
+            <div class="col-2">
+                <div class="card">
+                    <img src="{% static 'images/laptop.jpg' %}" alt="Learnify smart learning">
+                    <div class="hero-float-card top">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Student Dashboard</span>
+                    </div>
+                    <div class="hero-float-card bottom">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Track Progress</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+</section>
+
+      <!-- =========Popular Features======== -->
+       <section id="popular-courses">
+        <div class="p-feature powerful-feature-section">
+            <div class="title">
+                <h2>Powerful Features for <span>Better Learning</span></h2>
+                <p>Everything you need to create, manage, and deliver exceptional online learning <br>experiences</p>
+            </div>
+
+            <div class="card">
+
+                {% for f in powerfulFeatures %}
+                <div class="card-box">
+                    <span class="icon-bg"><i class="{{f.featureIcon }}"></i></span>
+                    <div class="des">
+                        <h2>{{f.courseTitle}}</h2>
+                        <p>{{f.courseDes}}</p>
+                    </div>
+
+                </div>
+                {% endfor %}
+                
+            </div>
+        </div>
+       </section>
+
+
+       <!-- =========Popular Courses======== -->
+       <section>
+        <div class="p-feature p-course popular-course-section">
+            <div class="title">
+                <h2>Popular <span>Courses</span></h2>
+                <p>Explore our most popular courses taught by industry experts</p>
+            </div>
+
+            <div class="card">
+                {% for p in popularCourse %}
+                <div class="card-box c-box">
+                    <div class="img">
+                        <p>{{p.courseName}}</p>
+                        <span class="course-price-badge">{{p.coursePrice}}</span>
+                        {% if p.topCourseImg %}
+                            <img src="{{p.topCourseImg.url}}" alt="{{p.courseName}}">
+                        {% else %}
+                            <img src="{% static 'images/laptop.jpg' %}" alt="{{p.courseName}}">
+                        {% endif %}
+                        
+                    </div>
+         
+
+                    <div class="des">
+                        <h2>{{p.courseDes|safe}}</h2>
+                        <p><i class="fa-solid fa-user-tie"></i> {{p.instructName}}</p>
+                    </div>
+
+                    <div class="enroll">
+                        <a href="{% url 'popular_course_detail' p.id %}" class="details-btn">Details</a>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'enroll_popular_course' p.id %}" class="enroll-btn">Enroll Now</a>
+                        {% else %}
+                            <a href="{% url 'signup' %}?next={% url 'enroll_popular_course' p.id %}" class="enroll-btn">Enroll Now</a>
+                        {% endif %}
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="view-btn">
+                <a href="{% url 'courses' %}">View All Courses</a>
+            </div>
+        </div>
+       </section>
+
+       <!-- =========Why Choose Learnify======== -->
+        <section>
+        <div class="p-feature c-choose why-choose-section">
+            <div class="title">
+                <h2>Why Choose <span>Learnify?</span></h2>
+                <p>Join thousands of learners who trust us for their educational journey</p>
+            </div>
+
+            <div class="card">
+
+                {% for c in choose %}
+                <div class="card-box">
+                    <span><i class="{{c.choose_icon}}"></i></span>
+                    <div class="des">
+                        <h2>{{c.choose_title}}</h2>
+                        <p>{{c.choose_desc}}</p>
+                    </div>
+
+                </div>
+                {% endfor %}
+            
+                
+                
+            </div>
+        </div>
+       </section>
+
+
+       <!-- =======How it works======= -->
+<section class="steps p-feature">
+        <div class="title">
+                <h2>How it Works</h2>
+                <p style="color:#bdc3c7 !important;">Start your learning journey in four simple steps</p>
+        </div>
+    <div class="steps-container">
+
+    {% for w in work %}
+        <div class="step-card">
+            <span class="step-no">{{w.step_num}}</span>
+            <div class="icon"><i class="{{w.step_icon}}"></i></div>
+            <h3>{{w.step_title}}</h3>
+            <p>{{w.step_desc}}</p>
+        </div>
+    {% endfor %}
+    </div>
+</section>
+
+<!-- =======Students Say======= -->
+<section>
+    <div class="s-say p-feature">
+            <div class="title">
+                <h2>What Our <span>Students Say</span></h2>
+                <p>Don't take just our word for it - hear from our successful learners</p>
+            </div>
+
+            <div class="card">
+                {% for c in comment  %}
+                <div class="card-box">
+                    <div class="stars">
+                        <i class="fa-solid fa-star" style="color: gold;"></i>
+                        <i class="fa-solid fa-star" style="color: gold;"></i>
+                        <i class="fa-solid fa-star" style="color: gold;"></i>
+                        <i class="fa-solid fa-star" style="color: gold;"></i>
+                        <i class="fa-solid fa-star" style="color: gold;"></i>
+                    </div>
+                    <div class="des">
+                        <p>{{c.student_comment}}</p>
+                    </div>
+                    <div class="student">
+                        <div class="s-photo">
+                            {% if c.student_img %}
+                                <img src="{{c.student_img.url}}" alt="{{c.student_name}}">
+                            {% else %}
+                                <img src="{% static 'images/girl1.jpg' %}" alt="{{c.student_name}}">
+                            {% endif %}
+                        </div>
+                        <div class="name">
+                            <p>{{c.student_name}}</p>
+                            <span>{{c.student_education}}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+</section>
+
+<!-- =======Start Your Learning Journey======= -->
+<section class="steps y-journey p-feature">
+
+       <div class="magic">
+        <span><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+       </div> 
+
+
+        <div class="title">
+                <h2>{{journey.journey_title}}</h2>
+                <p style="color:#bdc3c7 !important;">{{journey.journey_desc|safe}}</p>
+        </div>
+
+         <div class="login-box">
+
+                <a href="{% url 'signup' %}" class="login class-1">Join Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="{% url 'about' %}" class="signup class-2">Learn More</a>
+
+        </div>
+    
+        <div class="features">
+                    {% for j  in journey_pro  %}
+                    <div class="f-box">
+                        <h1>{{j.enrolled_title}}</h1>
+                        <p>{{j.enrolled_desc}}</p>
+                    </div>
+                    {% endfor %}
+                 </div>
+
+       
+</section>
+<!-- =======Footer Is Here======= -->
+ {% include "footer.html" %}

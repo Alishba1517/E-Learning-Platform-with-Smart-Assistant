@@ -1,0 +1,588 @@
+{% include "dashboard/header.html" %}
+
+<section class="padding progress-page-wrap">
+    <div class="container-fluid p-4">
+        <div class="progress-hero-card mb-4">
+            <div>
+                <span class="progress-eyebrow">Your Progress Hub</span>
+                <h3 class="fw-bold mb-2">My Learning Progress</h3>
+                <p class="text-muted mb-0">
+                    Apne enrolled courses, watched lectures aur quiz performance ko ek friendly dashboard mein track karein.
+                </p>
+            </div>
+            <div class="hero-ring-wrap">
+                <div class="hero-ring" style="--progress: {{ overall_progress }};">
+                    <div class="hero-ring-inner">
+                        <span>{{ overall_progress }}%</span>
+                        <small>Overall</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if total_courses %}
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-xl-3">
+                    <div class="progress-stat-card stat-blue">
+                        <span class="stat-label">Enrolled Courses</span>
+                        <h4>{{ total_courses }}</h4>
+                        <p>{{ active_courses }} active right now</p>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="progress-stat-card stat-green">
+                        <span class="stat-label">Completed Courses</span>
+                        <h4>{{ completed_courses }}</h4>
+                        <p>Full course progress finished</p>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="progress-stat-card stat-cyan">
+                        <span class="stat-label">Lecture Progress</span>
+                        <h4>{{ total_watched_lectures }}/{{ total_lectures }}</h4>
+                        <p>Lectures marked as watched</p>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="progress-stat-card stat-amber">
+                        <span class="stat-label">Quiz Average</span>
+                        <h4>{{ average_score }}%</h4>
+                        <p>{{ passed_quizzes }} quizzes passed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-flex-row">
+                <div class="panel-card progress-split-card">
+                    <div class="panel-card-inner p-4">
+                        <div class="section-head">
+                            <div>
+                                <h5 class="fw-bold mb-1">Course Breakdown</h5>
+                                <p class="text-muted small mb-0">Simple aur clean view mein har course ki current learning progress.</p>
+                            </div>
+                            <a href="{% url 'mycourse' %}" class="btn btn-light border btn-sm">View Courses</a>
+                        </div>
+
+                        <div class="course-breakdown-list">
+                            {% for item in course_progress_cards %}
+                                <div class="course-breakdown-item">
+                                    <div class="course-main">
+                                        <div class="course-icon-badge simple-icon">
+                                            <i class="{{ item.course.c_icon }}"></i>
+                                        </div>
+                                        <div class="course-copy">
+                                            <div class="course-title-row">
+                                                <h6 class="fw-bold mb-1">{{ item.course.c_title }}</h6>
+                                                <span class="status-badge status-{{ item.status_class }}">{{ item.status_label }}</span>
+                                            </div>
+                                            <p class="text-muted small mb-2">Video record aur watched lectures ka simple summary.</p>
+                                            <div class="progress simple-progress mb-2">
+                                                <div
+                                                    class="progress-bar"
+                                                    role="progressbar"
+                                                    style="width: {{ item.video_progress_percent }}%;"
+                                                    aria-valuenow="{{ item.video_progress_percent }}"
+                                                    aria-valuemin="0"
+                                                    aria-valuemax="100"
+                                                ></div>
+                                            </div>
+                                            <div class="course-meta">
+                                                <span>Video Progress: {{ item.video_progress_percent }}%</span>
+                                                <span>Watched: {{ item.watched_count }}</span>
+                                                <span>Total Videos: {{ item.lecture_count }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="course-actions">
+                                        <a href="{% url 'video' item.course.id %}" class="btn btn-primary btn-sm">Continue</a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card progress-split-card">
+                    <div class="panel-card-inner p-4">
+                        <div class="section-head">
+                            <div>
+                                <h5 class="fw-bold mb-1">Weekly Learning Chart</h5>
+                                <p class="text-muted small mb-0">Last 7 days ki learning hours ka simple JavaScript chart.</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-wrap">
+                                <canvas id="weeklyLearningChart"></canvas>
+                            </div>
+                            <p class="chart-note mb-0">Har completed lecture par chart mein 0.5 hour add hota hai.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-state-card text-center">
+                <div class="empty-state-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h4 class="fw-bold mb-2">Progress dashboard abhi ready nahi hua</h4>
+                <p class="text-muted mb-4">
+                    Jaise hi aap paid course enroll karke lectures dekhna aur quizzes attempt karna start karenge, yahan poori dynamic progress nazar aayegi.
+                </p>
+                <a href="{% url 'mycourse' %}" class="btn btn-primary px-4">Explore Courses</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+    .progress-page-wrap {
+        background:
+            radial-gradient(circle at top left, rgba(59, 52, 134, 0.08), transparent 30%),
+            radial-gradient(circle at top right, rgba(13, 110, 253, 0.08), transparent 24%),
+            #f5f7fb;
+        min-height: calc(100vh - 90px);
+    }
+
+    .progress-hero-card,
+    .panel-card,
+    .progress-stat-card,
+    .empty-state-card {
+        background: #fff;
+        border: 1px solid #e8edf5;
+        box-shadow: 0 14px 35px rgba(18, 38, 63, 0.06);
+    }
+
+    .progress-hero-card {
+        border-radius: 24px;
+        padding: 28px;
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: center;
+    }
+
+    .progress-eyebrow {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #3b3486;
+        background: rgba(59, 52, 134, 0.1);
+        padding: 6px 12px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+    }
+
+    .hero-ring-wrap {
+        flex-shrink: 0;
+    }
+
+    .hero-ring {
+        --progress-color: #3b3486;
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background:
+            conic-gradient(var(--progress-color) calc(var(--progress) * 1%), #e8edf6 0);
+        padding: 10px;
+    }
+
+    .hero-ring-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-ring-inner span {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #1d2746;
+        line-height: 1;
+    }
+
+    .hero-ring-inner small {
+        color: #6b7280;
+        margin-top: 6px;
+        font-weight: 600;
+    }
+
+    .progress-stat-card {
+        border-radius: 20px;
+        padding: 20px;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-stat-card::before {
+        content: "";
+        position: absolute;
+        inset: auto -30px -30px auto;
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.28);
+    }
+
+    .progress-stat-card h4 {
+        font-size: 1.9rem;
+        font-weight: 800;
+        margin: 10px 0 6px;
+        color: #172033;
+    }
+
+    .progress-stat-card p,
+    .stat-label {
+        position: relative;
+        z-index: 1;
+    }
+
+    .progress-stat-card p {
+        margin-bottom: 0;
+        color: #546176;
+        font-size: 0.9rem;
+    }
+
+    .stat-label {
+        color: #334155;
+        font-weight: 700;
+        font-size: 0.88rem;
+    }
+
+    .stat-blue { background: linear-gradient(135deg, #eff5ff, #ffffff); }
+    .stat-green { background: linear-gradient(135deg, #edfdf5, #ffffff); }
+    .stat-cyan { background: linear-gradient(135deg, #eefcff, #ffffff); }
+    .stat-amber { background: linear-gradient(135deg, #fff7e8, #ffffff); }
+
+    .panel-card {
+        border-radius: 24px;
+    }
+
+    .progress-flex-row {
+        display: flex;
+        gap: 18px;
+        align-items: stretch;
+    }
+
+    .progress-split-card {
+        flex: 1 1 0;
+    }
+
+    .panel-card-inner {
+        height: 100%;
+    }
+
+    .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .course-breakdown-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .course-breakdown-item,
+    .empty-soft-card {
+        border: 1px solid #e8edf5;
+        border-radius: 18px;
+        background: #fbfcff;
+    }
+
+    .course-icon-badge {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #3b3486, #0d6efd);
+        color: #fff;
+        font-size: 1.1rem;
+    }
+
+    .simple-icon {
+        width: 50px;
+        height: 50px;
+        flex-shrink: 0;
+    }
+
+    .simple-icon i {
+        font-size: 1.1rem !important;
+        line-height: 1;
+    }
+
+    .status-badge {
+        font-size: 0.78rem;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 7px 12px;
+    }
+
+    .status-completed {
+        background: #eafbf2;
+        color: #198754;
+    }
+
+    .status-active {
+        background: #edf4ff;
+        color: #0d6efd;
+    }
+
+    .status-pending {
+        background: #fff4df;
+        color: #c47d00;
+    }
+
+    .slim-progress {
+        height: 9px;
+        background: #e9eff8;
+        border-radius: 999px;
+    }
+
+    .slim-progress .progress-bar {
+        background: linear-gradient(90deg, #3b3486, #0d6efd);
+        border-radius: 999px;
+    }
+
+    .course-breakdown-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .course-main {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        flex: 1;
+    }
+
+    .course-copy {
+        flex: 1;
+    }
+
+    .course-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+    }
+
+    .simple-progress {
+        height: 10px;
+        background: #e9eff8;
+        border-radius: 999px;
+    }
+
+    .simple-progress .progress-bar {
+        background: linear-gradient(90deg, #3b3486, #0d6efd);
+        border-radius: 999px;
+    }
+
+    .course-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .course-meta span {
+        font-size: 0.82rem;
+        color: #5b6474;
+        background: #fff;
+        border: 1px solid #e9edf5;
+        border-radius: 999px;
+        padding: 6px 10px;
+    }
+
+    .course-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-self: center;
+    }
+
+    .chart-card {
+        border: 1px solid #e8edf5;
+        border-radius: 20px;
+        background: linear-gradient(180deg, #fcfdff, #f6f8fc);
+        padding: 14px;
+    }
+
+    .chart-wrap {
+        position: relative;
+        height: 210px;
+        width: 100%;
+    }
+
+    .chart-wrap canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .chart-note {
+        color: #64748b;
+        font-size: 0.82rem;
+        margin-top: 12px;
+    }
+
+    .empty-soft-card,
+    .empty-state-card {
+        text-align: center;
+    }
+
+    .empty-soft-card {
+        padding: 28px 18px;
+    }
+
+    .empty-soft-card i,
+    .empty-state-icon {
+        color: #3b3486;
+    }
+
+    .empty-soft-card i {
+        font-size: 2rem;
+        margin-bottom: 12px;
+    }
+
+    .empty-state-card {
+        border-radius: 28px;
+        padding: 48px 24px;
+    }
+
+    .empty-state-icon {
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 18px;
+        border-radius: 24px;
+        display: grid;
+        place-items: center;
+        background: rgba(59, 52, 134, 0.1);
+        font-size: 2rem;
+    }
+
+    @media (max-width: 992px) {
+        .progress-hero-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero-ring-wrap {
+            align-self: center;
+        }
+
+        .progress-flex-row {
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .progress-hero-card,
+        .panel-card,
+        .progress-stat-card,
+        .empty-state-card {
+            border-radius: 18px;
+        }
+
+        .section-head,
+        .course-breakdown-item,
+        .course-main,
+        .course-title-row {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .course-actions .btn {
+            width: 100%;
+        }
+
+        .chart-wrap {
+            height: 190px;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        const canvas = document.getElementById('weeklyLearningChart');
+        if (!canvas) return;
+
+        const labels = {{ weekly_labels|safe }};
+        const hours = {{ weekly_hours|safe }};
+        const ctx = canvas.getContext('2d');
+        const colors = ['#d9e0ff', '#ccd6ff', '#bcc8ff', '#a7b5ff', '#8c9eff', '#6b82ff', '#3b54d9'];
+
+        function drawChart() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const ratio = window.devicePixelRatio || 1;
+            canvas.width = rect.width * ratio;
+            canvas.height = rect.height * ratio;
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+            const width = rect.width;
+            const height = rect.height;
+            const padding = { top: 18, right: 18, bottom: 34, left: 34 };
+            const chartWidth = width - padding.left - padding.right;
+            const chartHeight = height - padding.top - padding.bottom;
+            const maxValue = Math.max(1, ...hours);
+            const barGap = 12;
+            const barWidth = Math.max(12, (chartWidth - barGap * (hours.length - 1)) / hours.length);
+
+            ctx.clearRect(0, 0, width, height);
+            ctx.strokeStyle = 'rgba(91, 100, 116, 0.12)';
+            ctx.fillStyle = '#5b6474';
+            ctx.font = '12px Segoe UI, sans-serif';
+
+            for (let i = 0; i <= 4; i++) {
+                const y = padding.top + (chartHeight / 4) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(width - padding.right, y);
+                ctx.stroke();
+            }
+
+            hours.forEach(function (value, index) {
+                const x = padding.left + index * (barWidth + barGap);
+                const barHeight = (value / maxValue) * chartHeight;
+                const y = padding.top + chartHeight - barHeight;
+
+                ctx.fillStyle = colors[index % colors.length];
+                ctx.beginPath();
+                const radius = 10;
+                ctx.moveTo(x, y + radius);
+                ctx.quadraticCurveTo(x, y, x + radius, y);
+                ctx.lineTo(x + barWidth - radius, y);
+                ctx.quadraticCurveTo(x + barWidth, y, x + barWidth, y + radius);
+                ctx.lineTo(x + barWidth, padding.top + chartHeight);
+                ctx.lineTo(x, padding.top + chartHeight);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#5b6474';
+                ctx.textAlign = 'center';
+                ctx.fillText(labels[index], x + barWidth / 2, height - 10);
+            });
+        }
+
+        drawChart();
+        window.addEventListener('resize', drawChart);
+    })();
+</script>
+
+</body>
+</html>

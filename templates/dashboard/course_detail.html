@@ -1,0 +1,259 @@
+{% include 'dashboard/header.html' %}
+
+<style>
+    .detail-page {
+        min-height: calc(100vh - 120px);
+        padding: 2rem 1.2rem 2.8rem;
+        background:
+            radial-gradient(circle at 88% 10%, rgba(245, 145, 67, 0.15) 0, transparent 40%),
+            radial-gradient(circle at 8% 80%, rgba(0, 136, 153, 0.12) 0, transparent 45%),
+            linear-gradient(170deg, #f7fbff 0%, #f7f9f4 100%);
+    }
+
+    .detail-shell {
+        max-width: 980px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 26px;
+        overflow: hidden;
+        border: 1px solid #d8e6ef;
+        box-shadow: 0 18px 40px rgba(31, 52, 72, 0.1);
+    }
+
+    .detail-top {
+        padding: 1.8rem 2rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+        align-items: center;
+        background: linear-gradient(130deg, #082f47 0%, #11506e 40%, #0b7e83 100%);
+        color: #fff;
+    }
+
+    .detail-top h2 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1.72rem;
+    }
+
+    .detail-top p {
+        margin: 0.35rem 0 0;
+        opacity: 0.9;
+    }
+
+    .detail-icon {
+        width: 78px;
+        height: 78px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.16);
+    }
+
+    .detail-body {
+        padding: 1.6rem 2rem 2rem;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 0.95fr;
+        gap: 1.2rem;
+    }
+
+    .detail-box {
+        border: 1px solid #dce8ef;
+        border-radius: 18px;
+        background: #fcfeff;
+        padding: 1.2rem 1.1rem;
+    }
+
+    .detail-subtitle {
+        margin: 0 0 0.95rem;
+        font-weight: 700;
+        color: #0f3c56;
+        font-size: 1rem;
+    }
+
+    .benefit-item {
+        display: flex;
+        gap: 0.65rem;
+        align-items: flex-start;
+        color: #3b5362;
+        font-size: 0.93rem;
+    }
+
+    .benefit-item i {
+        color: #0c8c78;
+        margin-top: 0.15rem;
+    }
+
+    .benefit-item + .benefit-item {
+        margin-top: 0.75rem;
+    }
+
+    .fee-tag {
+        display: inline-block;
+        margin: 0 0 1rem;
+        padding: 0.45rem 0.75rem;
+        border-radius: 999px;
+        background: #e9f4f8;
+        color: #0c4b64;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    .course-warning {
+        margin-top: 1rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.85rem 0.95rem;
+        border-radius: 12px;
+        border: 1px solid #ffe0ab;
+        background: #fff8eb;
+        color: #805100;
+    }
+
+    .course-warning p {
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .course-actions {
+        margin-top: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+    }
+
+    .course-actions a,
+    .course-actions button {
+        text-decoration: none;
+        border: 0;
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        font-weight: 700;
+        font-size: 0.92rem;
+        transition: all 0.2s ease;
+    }
+
+    .btn-confirm,
+    .btn-payment {
+        color: #fff;
+        background: linear-gradient(120deg, #0a6980 0%, #0d8a74 100%);
+        box-shadow: 0 10px 18px rgba(13, 124, 117, 0.25);
+    }
+
+    .btn-confirm:hover,
+    .btn-payment:hover {
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .btn-disabled {
+        background: #d3e3eb;
+        color: #406070;
+        cursor: not-allowed;
+    }
+
+    .btn-back {
+        background: #eff3f6;
+        color: #37505f;
+    }
+
+    .btn-back:hover {
+        color: #24404f;
+        background: #e6edf2;
+    }
+
+    @media (max-width: 768px) {
+        .detail-page {
+            padding: 1.2rem 0.8rem 2.2rem;
+        }
+
+        .detail-top {
+            padding: 1.25rem;
+            grid-template-columns: 1fr;
+        }
+
+        .detail-body {
+            padding: 1.25rem;
+        }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="detail-page padding">
+    <div class="detail-shell">
+        <div class="detail-top">
+            <div>
+                <h2>{{ course.c_title }}</h2>
+                <p>Enroll now and continue your learning journey from dashboard.</p>
+            </div>
+            <div class="detail-icon">
+                <i class="{{ course.c_icon }}"></i>
+            </div>
+        </div>
+
+        <div class="detail-body">
+            <div class="detail-grid">
+                <div class="detail-box">
+                    <p class="detail-subtitle">Course Benefits</p>
+
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Full access to all weeks and lecture materials.</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Learn at your pace with dashboard-based content.</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Track videos, progress, and completion milestones.</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Certificate eligibility on successful completion.</span>
+                    </div>
+                </div>
+
+                <div class="detail-box">
+                    <span class="fee-tag">Course Fee: {{ course.c_fees }}</span>
+                    <div class="course-warning">
+                        <span><i class="fa-solid fa-triangle-exclamation"></i></span>
+                        <p>Please confirm before enrolling. Course will unlock on your dashboard after enrollment/payment.</p>
+                    </div>
+
+                    <div class="course-actions">
+                        {% if enrollment %}
+                            {% if enrollment.is_paid %}
+                                <button class="btn-disabled" disabled>
+                                    &#10003; Already Enrolled
+                                </button>
+                            {% else %}
+                                <a href="{% url 'fees_page' enrollment.id %}" class="btn-payment">
+                                    Proceed to Payment
+                                </a>
+                            {% endif %}
+                        {% else %}
+                            <a href="{% url 'enroll_course' course.id %}" class="btn-confirm">
+                                Confirm Enrollment
+                            </a>
+                        {% endif %}
+
+                        <a href="{% url 'mycourse' %}" class="btn-back">
+                            <span><i class="fa-solid fa-arrow-left"></i></span>
+                            Back to Courses
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

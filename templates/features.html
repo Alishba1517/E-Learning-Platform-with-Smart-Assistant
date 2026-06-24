@@ -1,0 +1,113 @@
+<!-- add Header File -->
+ {% include 'header.html' %}
+
+    <!-- ==========Hero Section========= -->
+    <section>
+
+        <div class="hero-section">
+            <h2 class="h2">Powerful Features</h2>
+            <p class="p">Everything you need to succeed in your learning journey, all in one platform</p>
+        </div>
+
+    </section>
+
+    <!-- =========Core Features======== -->
+       <section>
+        <div class="p-feature">
+            <div class="title">
+                <h2>Core Features</h2>
+                <p>Designed to provide the best online learning experience</p>
+            </div>
+
+            <div class="card">
+                {% for c in core_feature  %}
+                <div class="card-box core-box">
+                    <span class="icon-bg"><i class="{{c.feature_icon}}"></i></span>
+                    <div class="des">
+                        <h2>{{c.feature_title}}</h2>
+                        <p>{{c.feature_desc}}</p>
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+       </section>
+
+     <!-- =========More Amazing Features======== -->
+<section>
+        <div class="p-feature c-choose m-feature">
+            <div class="title">
+                <h2>More Amazing Features</h2>
+                <p>Additional tools and resources to enhance your learning</p>
+            </div>
+
+            <div class="card">
+                {% for a in amazing_feature %}
+                <div class="card-box">
+                    <span><i class="{{a.amazing_icon}}"></i></span>
+                    <div class="des">
+                        <h2>{{a.amazing_title}}</h2>
+                        <p>{{a.amazing_desc}}</p>
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+</section>
+
+       <!-- =========Why Student Love With Learnify======== -->
+<section>
+        <div class="p-feature c-choose l-student">
+            <div class="title">
+                
+                <h2>Why Students Love <span>Learnify?</span></h2>
+                
+            </div>
+
+            <div class="f-card">
+                {% for s in student_love  %}
+                <div class="f-box">
+
+                    <div id="icon">
+                        <span class="bg-1"><i class="fa-regular fa-circle-check"></i></span>
+                    </div>
+                    
+                    <div class="des">
+                        <h2>{{s.love_title}}</h2>
+                        <p>{{s.love_desc}}</p>
+                    </div>
+
+                </div>
+                {% endfor %} 
+            </div>
+
+        </div>
+</section>
+
+
+       <!-- =======Ready to Start Learning======= -->
+   <section class="steps y-journey p-feature f-start">
+
+        <div class="magic">
+        <span><i class="fa-solid fa-bullseye"></i></span>
+       </div> 
+
+        <div class="title">
+                <h2>Ready to Start Learning?</h2>
+                <p style="color:#bdc3c7 !important;">Join thousands of students and start your journey today</p>
+        </div>
+
+         <div class="login-box">
+
+                <a href="{% url 'signup' %}" class="login class-1">Get Started Now</a>
+    
+
+        </div>
+    
+        
+       
+</section>
+<!-- =======Footer Is Here======= -->
+ {% include "footer.html" %}

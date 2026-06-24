@@ -1,0 +1,97 @@
+{% load static %}
+<!-- Footer Code -->
+
+<!-- =======Footer Is Here======= -->
+<section id="footer">
+    
+     <footer class="footer">
+    <div class="footer-container">
+
+      <!-- About -->
+      <div class="footer-box">
+        <h3 id="lms"> 
+            <span><i class="fa-solid fa-graduation-cap"></i></span>
+            <p>{{ footer_setting.site_title|default:"Learnify LMS" }}</p>
+
+        </h3>
+
+        <p>
+          {{ footer_setting.description|default:"Empowering learners worldwide with quality education and innovative learning solutions." }}
+        </p>
+
+        <div class="social-media">
+          {% for social in footer_social_links %}
+            <a href="{{ social.url }}" aria-label="{{ social.name }}" target="_blank" rel="noopener noreferrer"><i class="{{ social.icon_class }}"></i></a>
+          {% empty %}
+            <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.twitter.com/" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+          {% endfor %}
+
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <ul>
+
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'courses' %}">Courses</a></li>
+          <li><a href="{% url 'features' %}">Features</a></li>
+          <li><a href="{% url 'courses' %}">Pricing</a></li>
+
+        </ul>
+      </div>
+
+      <!-- Courses -->
+      <div class="footer-box">
+        <h3>Categories</h3>
+        <ul>
+
+          <li><a href="{% url 'courses' %}">Web Development</a></li>
+          <li><a href="{% url 'courses' %}">Data Science</a></li>
+          <li><a href="{% url 'courses' %}">Design</a></li>
+          <li><a href="{% url 'courses' %}">Business</a></li>
+          <li><a href="{% url 'courses' %}">Marketing</a></li>
+
+        </ul>
+      </div>
+
+      
+      <!-- Contact Us -->
+      <div class="footer-box">
+        <h3>Contact Us</h3>
+        <ul>
+
+          <li><a href="mailto:{{ footer_setting.email|default:'info@learnify.com' }}"><i class="fa-regular fa-envelope"></i>{{ footer_setting.email|default:"info@learnify.com" }}</a></li>
+          <li><a href="tel:{{ footer_setting.phone|default:'+92551234567' }}"><i class="fa-solid fa-phone"></i>{{ footer_setting.phone|default:"+(92) 55123-4567" }}</a></li>
+          <li><a href="https://maps.google.com/?q={{ footer_setting.address|default:'123 Learning Street, Education City'|urlencode }}"><i class="fa-solid fa-location-arrow"></i>{{ footer_setting.address|default:"123 Learning Street, Education City" }}</a></li>
+      
+        </ul>
+        
+      </div>
+
+     
+
+    </div>
+
+    <!-- Bottom Bar -->
+     <div class="footer-bottom">
+
+      <p>&copy; {{ footer_setting.copyright_text|default:"2026 Learnify Management System. All rights reserved" }} <strong>{{ footer_setting.credit_name|default:"Alishba Tamemi" }}</strong></p>
+      <p class="fyp">
+        <span>Privacy Policy</span>
+        <span>Terms of Service</span>
+        <span>Cookies Policy</span>
+      </p>
+
+     </div>
+    </footer> <!--end footer-->
+</section>
+
+<script src="{% static 'Js/javascript.js' %}"></script>
+</body>
+</html>

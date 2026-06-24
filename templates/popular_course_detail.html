@@ -1,0 +1,116 @@
+{% load static %}
+{% include 'header.html' %}
+
+<section class="popular-detail-hero">
+    <div class="popular-detail-wrap">
+        <div class="popular-detail-copy">
+            <span class="detail-eyebrow">Featured Course</span>
+            <h1>{{ course.courseDes|safe }}</h1>
+            <p class="course-byline">Learn with {{ course.instructName }} through a practical, guided course built for real skill growth.</p>
+
+            <div class="detail-meta">
+                <div>
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>{{ course.course_level }}</span>
+                </div>
+                <div>
+                    <i class="fa-solid fa-video"></i>
+                    <span>{{ course.total_lessons }}</span>
+                </div>
+                <div>
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>{{ course.course_duration }}</span>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'enroll_popular_course' course.id %}" class="primary-action">Enroll Now <i class="fa-solid fa-arrow-right"></i></a>
+                {% else %}
+                    <a href="{% url 'signup' %}?next={% url 'enroll_popular_course' course.id %}" class="primary-action">Enroll Now <i class="fa-solid fa-arrow-right"></i></a>
+                {% endif %}
+                <a href="{% url 'home' %}#popular-courses" class="secondary-action">Back to Home</a>
+            </div>
+        </div>
+
+        <div class="popular-detail-card">
+            <div class="detail-image">
+                {% if course.topCourseImg %}
+                    <img src="{{ course.topCourseImg.url }}" alt="{{ course.courseName }}">
+                {% else %}
+                    <img src="{% static 'images/laptop.jpg' %}" alt="{{ course.courseName }}">
+                {% endif %}
+                <span>{{ course.courseName }}</span>
+            </div>
+            <div class="detail-price-box">
+                <p>Course Fee</p>
+                <h2>{{ course.coursePrice }}</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="popular-detail-content">
+    <div class="detail-info-grid">
+        <div class="detail-panel">
+            <h2>Course Details</h2>
+            {% if course.detail_description %}
+                <div class="dynamic-rich-text">{{ course.detail_description|safe }}</div>
+            {% else %}
+                <p>{{ course.courseDes|safe }} is designed to help learners understand the important concepts step by step. You will learn through guided lessons, examples, practice, and dashboard-based progress tracking.</p>
+            {% endif %}
+        </div>
+
+        <div class="detail-panel">
+            <h2>What You Will Get</h2>
+            <ul class="detail-check-list">
+                {% for item in course.learning_outcomes.splitlines %}
+                    {% if item %}
+                        <li><i class="fa-solid fa-circle-check"></i> {{ item }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="detail-panel">
+            <h2>Requirements</h2>
+            <ul class="detail-check-list">
+                {% for item in course.requirements.splitlines %}
+                    {% if item %}
+                        <li><i class="fa-solid fa-circle-check"></i> {{ item }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="detail-panel highlight-panel">
+            <h2>Certificate</h2>
+            <p>{{ course.certificate_text }}</p>
+        </div>
+    </div>
+</section>
+
+{% if related_courses %}
+<section class="popular-related-section">
+    <div class="title">
+        <h2>More <span>Popular Courses</span></h2>
+        <p>Explore other learning paths selected for Learnify students</p>
+    </div>
+    <div class="popular-related-grid">
+        {% for item in related_courses %}
+            <a href="{% url 'popular_course_detail' item.id %}" class="popular-related-card">
+                {% if item.topCourseImg %}
+                    <img src="{{ item.topCourseImg.url }}" alt="{{ item.courseName }}">
+                {% else %}
+                    <img src="{% static 'images/laptop.jpg' %}" alt="{{ item.courseName }}">
+                {% endif %}
+                <span>{{ item.courseName }}</span>
+                <h3>{{ item.courseDes|safe }}</h3>
+                <p>{{ item.coursePrice }}</p>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% include "footer.html" %}

@@ -1,0 +1,111 @@
+{% include "dashboard/header.html" %}
+
+<style>
+    .settings-page {
+        padding: 2rem;
+        min-height: calc(100vh - 80px);
+        background: #f6f8fb;
+    }
+
+    .settings-hero {
+        border-radius: 12px;
+        padding: 1.6rem;
+        color: #fff;
+        background: linear-gradient(135deg, #1464d2, #8b31d5);
+        box-shadow: 0 18px 38px rgba(20, 100, 210, 0.18);
+    }
+
+    .settings-hero h2,
+    .settings-hero p {
+        margin: 0;
+    }
+
+    .settings-hero p {
+        margin-top: 0.45rem;
+        opacity: 0.9;
+    }
+
+    .settings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1.4rem;
+    }
+
+    .settings-card {
+        padding: 1.2rem;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid #e4eaf2;
+        box-shadow: 0 10px 24px rgba(25, 38, 60, 0.06);
+    }
+
+    .settings-card .icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        color: #1464d2;
+        background: #eaf2ff;
+        margin-bottom: 0.9rem;
+    }
+
+    .settings-card h5 {
+        font-weight: 700;
+        margin-bottom: 0.45rem;
+    }
+
+    .settings-card p {
+        color: #6c7583;
+        font-size: 0.92rem;
+        margin-bottom: 1rem;
+    }
+
+    .settings-card a {
+        text-decoration: none;
+        font-weight: 700;
+        color: #1464d2;
+    }
+
+    @media (max-width: 576px) {
+        .settings-page {
+            padding: 1rem;
+        }
+    }
+</style>
+
+<main class="settings-page padding">
+    <section class="settings-hero">
+        <h2>Account Settings</h2>
+        <p>Manage your profile, learning preferences, and account security from one place.</p>
+    </section>
+
+    <section class="settings-grid">
+        <div class="settings-card">
+            <div class="icon"><i class="fa-solid fa-user-pen"></i></div>
+            <h5>Profile Information</h5>
+            <p>Update your personal details, contact information, and profile image.</p>
+            <a href="{% url 'profile' %}">Edit Profile <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="settings-card">
+            <div class="icon"><i class="fa-solid fa-book-open-reader"></i></div>
+            <h5>Learning Dashboard</h5>
+            <p>Continue your enrolled courses and keep moving through lectures.</p>
+            <a href="{% url 'mycourse' %}">Open Courses <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="settings-card">
+            <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h5>Progress Tracking</h5>
+            <p>Review your course progress, watched videos, quizzes, and achievements.</p>
+            <a href="{% url 'progress' %}">View Progress <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+</main>
+
+</div>
+</div>
+</body>
+</html>

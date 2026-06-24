@@ -1,0 +1,118 @@
+<!-- add Header File -->
+ {% include 'header.html' %}
+    
+     <!-- ==========Hero Section========= -->
+    <section>
+
+        <div class="hero-section">
+            <h2 class="h2">Contact Us</h2>
+            <p class="p">Have questions? We'd love to hear from you. Send us a message and we'll<br> respond as soon as possible</p>
+        </div>
+
+    </section>
+
+    <!-- =============Contact us by following information===== -->
+    <section class="social-app padding">
+
+        <div class="app-box"> <!--a whole container-->
+            {% for c in   contact_by %}
+            <div class="app-card"><!--Small Card box represent information-->
+                 <span class="icon-bg"><i class="{{c.contact_icon}}"></i></span>
+                 <div class="content">
+                    <h2>{{c.contact_title}}</h2>
+                    <ul>
+                        <li>{{c.address1}}</li>
+                        <li>{{c.address2}}</li>
+                        <li>{{c.address3}}</li>
+
+                    </ul>
+                 </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- ==========Contact Form========== -->
+     <section>
+        <div class="contact-container">
+
+            <!-- Contact form -->
+            <form method="post" action="{% url 'contact' %}">
+            {% csrf_token %}
+            <div class="msg-side">
+                <h2>Send Us a Message</h2>
+
+                <!--Name and Email inputs-->
+                <div class="input-box">
+
+                    <div class="input-field">
+                        <label for="name">Your Name *</label>
+                        <input type="text" name="name" id="name" placeholder="John Doe">
+                    </div>
+
+                    <div class="input-field">
+                        <label for="email">Email Address *</label>
+                        <input type="email" name="email" id="email" placeholder="John@example.com">
+                    </div>
+
+                </div>
+
+                <!-- Subject Message -->
+                <div class="subject">
+                    <label for="subject">Subject *</label>
+                    <input type="text" name="subject" id="subject" placeholder="Enter Your Subject">
+                </div>
+
+                <!-- Message Box where you can write your message -->
+                <div class="msg-box">
+                    <div class="msg">
+                        <label for="msg">Message *</label>
+                        <textarea name="msg" id="msg" placeholder="Tell Us how we can help you..."></textarea>
+                    </div>
+                </div>
+
+                <div class="btn">
+                <button type="submit">Send Message <i class="fa-solid fa-location-arrow"></i></button>
+        
+                </div>
+
+            </div>
+
+
+            </form>
+            <!--Contact Departments-->
+            <div class="c-departments">
+
+                <!-- Technical Support -->
+                <div class="row-1">
+                    <h3>Contact Departments</h3>
+                    {% for d in contact_department %}
+                    <div class="col-1">
+
+                        <div class="icon">
+                            <span><i class="{{d.department_icon}}"></i></span>
+                        </div>
+
+                        <div class="content">
+                            <h4>{{d.department_title}}</h4>
+                            <a href="mailto:{{d.department_link}}">{{d.department_link}}</a>
+                        </div>
+                        
+                    </div>
+                    {% endfor %}
+                    
+
+                </div>
+
+    
+                 
+            </div>
+
+        </div>
+     </section>
+
+     <!-- =======Footer Is Here======= -->
+        {% include "footer.html" %}
+
+
