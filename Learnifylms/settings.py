@@ -92,7 +92,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'Learni_db',  # ye woh database name hai jo tu ne banaya
         'USER': 'root',
-        'PASSWORD': '',  # jo tu ne installation ke time set kia
+        'PASSWORD': 'Majid@123',  # jo tu ne installation ke time set kia
         'HOST': 'localhost',
         'PORT': '3306',
     }
